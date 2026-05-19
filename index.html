@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Rolling Wrench AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+  <header class="app-header">
+    <div class="header-top">
+      <button class="icon-btn" id="menuBtn">☰</button>
+      <div class="brand">
+        <h1>ROLLING WRENCH <span class="accent-text">AI</span></h1>
+        <p class="subtitle">DIESEL DIAGNOSTICS & REPAIR PLATFORM</p>
+      </div>
+      <button class="icon-btn" id="settingsBtn">⚙</button>
+    </div>
+    <div class="telemetry-strip">
+      <span class="status-indicator"><span class="dot green"></span> ACTIVE TRUCK</span>
+      <span class="truck-engine">CUMMINS X15</span>
+      <span class="vin-display">VIN: 1XP4D49X8KD123456</span>
+      <span class="connection-status connected">✓ CONNECTED</span>
+    </div>
+  </header>
+
+  <main class="dashboard-content">
+    <div class="search-section">
+      <div class="search-input-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="masterSearch" placeholder="Ask Rolling Wrench AI... VIN, part, fault code, symptom...">
+        <span class="mic-icon">🎙️</span>
+      </div>
+    </div>
+
+    <section class="vehicle-card">
+      <div class="card-header">
+        <h2>2023 Freightliner Cascadia</h2>
+        <button class="action-link">SCAN / CHANGE TRUCK</button>
+      </div>
+      <div class="specs-grid">
+        <div class="spec-item"><span class="label">VIN:</span> <span class="val">1XP4D49...</span></div>
+        <div class="spec-item"><span class="label">ENGINE:</span> <span class="val">CUMMINS X15</span></div>
+        <div class="spec-item"><span class="label">ESN:</span> <span class="val">79876562</span></div>
+        <div class="spec-item"><span class="label">CPL:</span> <span class="val">4342</span></div>
+        <div class="spec-item"><span class="label">EPA FAMILY:</span> <span class="val">LCEXH0912XAP</span></div>
+        <div class="spec-item"><span class="label">ODOMETER:</span> <span class="val">125,488 MI</span></div>
+        <div class="spec-item"><span class="label">HOURS:</span> <span class="val">8,912 HRS</span></div>
+        <div class="spec-item"><span class="label">SCANNER:</span> <span class="val green-text">ACTIVE UPDATE</span></div>
+      </div>
+    </section>
+
+    <section class="primary-grid">
+      <button class="menu-card primary-card" data-module="vin"><span class="card-icon">📇</span><div class="card-text"><h3>VIN LOOKUP</h3><p>Decode VIN, ESN, CPL, specs & info</p></div></button>
+      <button class="menu-card primary-card" data-module="parts"><span class="card-icon">⚙</span><div class="card-text"><h3>OEM PARTS</h3><p>OEM parts lookup, interchange & kits</p></div></button>
+      <button class="menu-card primary-card" data-module="doctor"><span class="card-icon">🩺</span><div class="card-text"><h3>DIESEL DOCTOR</h3><p>Fault codes, SPN, FMI, troubleshooting</p></div></button>
+      <button class="menu-card primary-card" data-module="repair"><span class="card-icon">🧠</span><div class="card-text"><h3>REPAIR BRAIN</h3><p>AI repair assistant & troubleshooting</p></div></button>
+    </section>
+
+    <div class="action-divider"><div class="bracket-line"></div><button class="action-btn-main" id="startJobBtn">START JOB</button><div class="bracket-line"></div></div>
+
+    <section class="secondary-grid">
+      <button class="menu-card secondary-card" data-module="quote"><span class="sub-icon">📝</span><span>SMART QUOTES</span></button>
+      <button class="menu-card secondary-card" data-module="clock"><span class="sub-icon">⏱</span><span>JOB CLOCK</span></button>
+      <button class="menu-card secondary-card" data-module="vision"><span class="sub-icon">📷</span><span>VISION / OCR</span></button>
+      <button class="menu-card secondary-card" data-module="manuals"><span class="sub-icon">📖</span><span>SERVICE MANUALS</span></button>
+      <button class="menu-card secondary-card" data-module="gps"><span class="sub-icon">📍</span><span>DOT / GPS</span></button>
+      <button class="menu-card secondary-card" data-module="memory"><span class="sub-icon">💾</span><span>REPAIR MEMORY</span></button>
+    </section>
+
+    <section class="status-section">
+      <div class="status-header"><h3>SYSTEM STATUS</h3><span class="all-good">✓ All systems operational</span></div>
+      <div class="status-grid">
+        <div class="status-pill active"><span class="pill-icon">🔌</span> OEM GATEWAY</div>
+        <div class="status-pill active"><span class="pill-icon">🤖</span> AI SYSTEM</div>
+        <div class="status-pill active"><span class="pill-icon">☁</span> SUPABASE</div>
+        <div class="status-pill active"><span class="pill-icon">📂</span> MEMORY</div>
+        <div class="status-pill active"><span class="pill-icon">📠</span> SCANNER</div>
+        <div class="status-pill offline"><span class="pill-icon">🚀</span> OFFLINE</div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-target="home"><span class="nav-icon">🏠</span><span>HOME</span></button>
+    <button class="nav-item" data-target="doctor"><span class="nav-icon">🩺</span><span>DOCTOR</span></button>
+    <button class="nav-item" data-target="parts"><span class="nav-icon">⚙</span><span>PARTS</span></button>
+    <button class="nav-item" data-target="repair"><span class="nav-icon">🧠</span><span>REPAIR</span></button>
+    <button class="nav-item" data-target="more" id="moreNavBtn"><span class="nav-icon">•••</span><span>MORE</span></button>
+  </nav>
+
+  <div class="drawer-overlay" id="moreDrawer">
+    <div class="drawer-content">
+      <div class="drawer-header"><h3>ADVANCED DIAGNOSTICS & SYSTEM</h3><button id="closeDrawer">✕</button></div>
+      <div class="drawer-links">
+        <button class="dev-btn" data-module="live-data">⚡ LIVE DATA (J1939)</button>
+        <button class="dev-btn" data-module="regen">♻ FORCED REGEN</button>
+        <button class="dev-btn" data-module="injector-cutout">💉 INJECTOR CUTOUT</button>
+        <button class="dev-btn" data-module="ecm-flash">🖲 ECM FLASH ENGINE</button>
+        <hr class="drawer-divider">
+        <button class="dev-btn debug-btn" data-module="debug">🛠 DEBUG SYSTEM</button>
+        <button class="dev-btn debug-btn" data-module="sql">🗄 RAW SQL TERMINAL</button>
+        <button class="dev-btn debug-btn" data-module="ai-router">🧬 AI ROUTER CONFIG</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
